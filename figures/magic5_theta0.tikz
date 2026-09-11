@@ -1,0 +1,37 @@
+\begin{tikzpicture}
+	\begin{pgfonlayer}{nodelayer}
+		\node [style=Z dot] (0) at (-2, 2) {};
+		\node [style=Z dot] (1) at (-2, 1) {};
+		\node [style=Z dot] (2) at (-2, 0) {};
+		\node [style=Z dot] (3) at (-2, -1) {};
+		\node [style=Z dot] (4) at (-2, -2) {};
+		\node [style=none] (5) at (-1.25, 2) {};
+		\node [style=none] (6) at (-1.25, 1) {};
+		\node [style=none] (7) at (-1.25, 0) {};
+		\node [style=none] (8) at (-1.25, -1) {};
+		\node [style=none] (9) at (-1.25, -2) {};
+		\node [style=none] (10) at (0, 0) {$=$};
+		\node [style=none] (11) at (0, 0.75) {\small{(sc)}};
+		\node [style=none] (12) at (1.5, 0) {$4$};
+		\node [style=Z dot] (13) at (2.5, 0) {};
+		\node [style=X phase dot] (14) at (3.75, 0) {$\pi$};
+		\node [style=none] (15) at (4.75, 0) {};
+		\node [style=none] (16) at (4.75, 1) {};
+		\node [style=none] (17) at (4.75, 2) {};
+		\node [style=none] (18) at (4.75, -1) {};
+		\node [style=none] (19) at (4.75, -2) {};
+	\end{pgfonlayer}
+	\begin{pgfonlayer}{edgelayer}
+		\draw (0) to (5.center);
+		\draw (1) to (6.center);
+		\draw (2) to (7.center);
+		\draw (3) to (8.center);
+		\draw (4) to (9.center);
+		\draw (14) to (15.center);
+		\draw [looseness=0.75, bend left] (14) to (16.center);
+		\draw [looseness=0.75, bend left] (14) to (17.center);
+		\draw [looseness=0.75, bend right] (14) to (18.center);
+		\draw [looseness=0.75, bend right] (14) to (19.center);
+		\draw (13) to (14);
+	\end{pgfonlayer}
+\end{tikzpicture}

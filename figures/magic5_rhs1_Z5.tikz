@@ -1,0 +1,44 @@
+\begin{tikzpicture}
+	\begin{pgfonlayer}{nodelayer}
+		\node [style=Z phase dot] (12) at (-4.5, 0) {$\theta$};
+		\node [style=Z phase dot] (13) at (-3.25, 0) {$\pi$};
+		\node [style=Z phase dot] (10) at (-2, 2) {$\pi$};
+		\node [style=Z phase dot] (11) at (-2, 1) {$\pi$};
+		\node [style=Z phase dot] (19) at (-2, 0) {$\pi$};
+		\node [style=Z phase dot] (20) at (-2, -1) {$\pi$};
+		\node [style=Z phase dot] (21) at (-2, -2) {$\pi$};
+		\node [style=none] (22) at (-1.25, 2) {};
+		\node [style=none] (23) at (-1.25, 1) {};
+		\node [style=none] (24) at (-1.25, 0) {};
+		\node [style=none] (25) at (-1.25, -1) {};
+		\node [style=none] (26) at (-1.25, -2) {};
+		\node [style=none] (27) at (0, 0) {$=$};
+		\node [style=none] (28) at (0, 0.75) {\small{(sf)}};
+		\node [style=Z phase dot] (29) at (2, 0) {$\theta + \pi$};
+		\node [style=Z phase dot] (30) at (3.5, 0) {$\pi$};
+		\node [style=none] (14) at (4.5, 0) {};
+		\node [style=none] (15) at (4.5, 1) {};
+		\node [style=none] (16) at (4.5, 2) {};
+		\node [style=none] (17) at (4.5, -1) {};
+		\node [style=none] (18) at (4.5, -2) {};
+	\end{pgfonlayer}
+	\begin{pgfonlayer}{edgelayer}
+		\draw (12) to (13);
+		\draw (13) to (19);
+		\draw [looseness=0.75, bend left] (13) to (11);
+		\draw [looseness=0.75, bend left] (13) to (10);
+		\draw [looseness=0.75, bend right] (13) to (20);
+		\draw [looseness=0.75, bend right] (13) to (21);
+		\draw (10) to (22.center);
+		\draw (11) to (23.center);
+		\draw (19) to (24.center);
+		\draw (20) to (25.center);
+		\draw (21) to (26.center);
+		\draw (29) to (30);
+		\draw (30) to (14.center);
+		\draw [looseness=0.75, bend left] (30) to (15.center);
+		\draw [looseness=0.75, bend left] (30) to (16.center);
+		\draw [looseness=0.75, bend right] (30) to (17.center);
+		\draw [looseness=0.75, bend right] (30) to (18.center);
+	\end{pgfonlayer}
+\end{tikzpicture}

@@ -1,0 +1,82 @@
+\documentclass{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array}
+\usepackage{tikzit}
+\input{quantum.tikzstyles}
+\input{quantum.tikzdefs}
+
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{problem}{Problem}
+
+\title{Improved upper bounds for the stabiliser rank of symmetric states}
+\author{Fedor Kuyanov and John van de Wetering}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+    TODO
+\end{abstract}
+
+\section{Introduction}
+
+\section{ZX-calculus}
+
+\section{Main results}
+
+\begin{lemma}
+    For all $\theta \in \mathbb{R}$ we have the following partial decomposition of $\ket{+_\theta}^{\otimes 5}$:
+    \begin{align}
+        \label{eq-m5-general}
+        \tikzfig{magic5_general}
+    \end{align}
+\end{lemma}
+
+\begin{proof}
+    Let us present a graphical proof of \eqref{eq-m5-general} that avoids direct amplitude computation. First, note that all $2^5$ amplitudes are polynomials in $e^{i\theta}$ of degree $\le 5$. Therefore, it suffices to check \eqref{eq-m5-general} for 6 different values of $\theta \bmod 2\pi$; we consider $\theta = 0, \pi, \frac{\pi}{2}, \frac{3\pi}{2}, \frac{\pi}{4}, \frac{5\pi}{4}$.
+
+    First, let us show that if \eqref{eq-m5-general} holds for some $\theta$, then it also holds for $\theta + \pi$. We apply $Z^{\otimes 5}$ to both sides of \eqref{eq-m5-general} and observe that every term is transformed in the right way:
+    \begin{align*}
+        & \tikzfig{magic5_lhs_Z5}, & & \tikzfig{magic5_rhs1_Z5}, & & \tikzfig{magic5_rhs2_Z5},
+    \end{align*}
+    \begin{align*}
+        \tikzfig{magic5_rhs3_Z5}.
+    \end{align*}
+
+    Therefore, it remains to consider $\theta = 0, \frac{\pi}{2}, \frac{\pi}{4}$. For $\theta = 0$, only the second term in \eqref{eq-m5-general} is nonzero, and the identity collapses to a single state-copy:
+    \begin{align*}
+        \tikzfig{magic5_theta0}.
+    \end{align*}
+    For $\theta = \frac{\pi}{2}$, only the third term in \eqref{eq-m5-general} is nonzero, and the identity again holds by state-copy. Finally, for $\theta = \frac{\pi}{4}$, it reduces to the known Magic-5 decomposition \cite[Sec.~4.2]{kissinger2022classical} after colour-changing and applying the $\pi$-rule:
+    \begin{align*}
+        ...
+    \end{align*}
+\end{proof}
+
+\begin{lemma}
+    For all $n$ and $\theta$ we have $\chi(\ket{+_\theta}^{\otimes n}) = O(2^{\alpha n})$, where $\alpha = \log_2(3) / 4$. Moreover, the stabiliser states in the decomposition can be chosen independently of $\theta$.
+\end{lemma}
+
+\begin{proof}
+    TODO
+\end{proof}
+
+\begin{theorem}
+    There is a set of stabiliser states of size $O(2^{\alpha n})$, where $\alpha = \log_2(3) / 4$, spanning the entire symmetric $n$-qubit subspace.
+\end{theorem}
+
+\begin{proof}
+    TODO
+\end{proof}
+
+\bibliographystyle{plain}
+\bibliography{refs.bib}
+
+\end{document}
