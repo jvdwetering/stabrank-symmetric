@@ -29,7 +29,7 @@
 
 \section{ZX-calculus}
 
-\section{Main results}
+\section{Covering the symmetric subspace}
 
 \begin{lemma}
     For all $\theta \in \mathbb{R}$ we have the following partial decomposition of $\ket{+_\theta}^{\otimes 5}$:
@@ -54,14 +54,11 @@
     \begin{align*}
         \tikzfig{magic5_theta0}.
     \end{align*}
-    For $\theta = \frac{\pi}{2}$, only the third term in \eqref{eq-m5-general} is nonzero, and the identity again holds by state-copy. Finally, for $\theta = \frac{\pi}{4}$, it reduces to the known Magic-5 decomposition \cite[Sec.~4.2]{kissinger2022classical} after colour-changing and applying the $\pi$-rule:
-    \begin{align*}
-        ...
-    \end{align*}
+    For $\theta = \frac{\pi}{2}$, only the third term in \eqref{eq-m5-general} is nonzero, and the identity holds again by state-copy. Finally, for $\theta = \frac{\pi}{4}$, it reduces to the known Magic-5 decomposition \cite[Sec.~4.2]{kissinger2022classical} after colour-changing and applying the $\pi$-rule.
 \end{proof}
 
 \begin{lemma}
-    For all $n$ and $\theta$ we have $\chi(\ket{+_\theta}^{\otimes n}) = O(2^{\alpha n})$, where $\alpha = \log_2(3) / 4$. Moreover, the stabiliser states in the decomposition can be chosen independently of $\theta$.
+    For all $n$ and $\theta$ we have $\chi(\ket{+_\theta}^{\otimes n}) = O(2^{\alpha n})$, where $\alpha = \log_2(3) / 4$. Moreover, the desired set of stabiliser states does not depend on $\theta$.
 \end{lemma}
 
 \begin{proof}
@@ -75,6 +72,52 @@
 \begin{proof}
     TODO
 \end{proof}
+
+\section{Dicke states}
+
+Let $H_2(p)$ be the binary entropy function, given by
+\begin{align*}
+    H_2(p) := -p \log_2(p) - (1 - p) \log_2(1 - p).
+\end{align*}
+
+\begin{proposition}
+    For all $0 \le k \le n$ we have $\chi(D_{n, k}) \le \binom{n}{k}$. Consequently, if $k / n \to p$ as $n \to \infty$, then
+    \begin{align}
+        \chi(D_{n, k}) \le 2^{(H_2(p)+o(1))n}.
+    \end{align}
+\end{proposition}
+
+\begin{proof}
+    TODO
+\end{proof}
+
+\begin{theorem}
+    For all $0 \le k \le n := 4m + 1$ we have
+    \begin{align}
+        \chi(D_{n, k}) \le \sum_{a = \max(0, m - k)}^m \binom{m}{a} \, 2^{m-a}.
+    \end{align}
+    Consequently, if $k / n \to p$ as $n \to \infty$, then
+    \begin{align}
+        \chi(D_{n, k}) \le 2^{(\alpha_p + o(1))n}, \quad \alpha_p =
+        \begin{cases}
+            p + H_2(4p) / 4, & \text{if $p \le 1 / 6$}, \\
+            \log_2(3) / 4, & \text{if $1 / 6 \le p \le 5 / 6$}, \\
+            1 - p + H_2(4 - 4p) / 4, & \text{if $p \ge 5 / 6$}.
+        \end{cases}
+    \end{align}
+\end{theorem}
+
+\begin{proof}
+    TODO
+\end{proof}
+
+\section{Discussion}
+
+Benchmarks, conjectures, and future work
+
+\section{Acknowledgements}
+
+ChatGPT...
 
 \bibliographystyle{plain}
 \bibliography{refs.bib}
