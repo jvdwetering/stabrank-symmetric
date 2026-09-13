@@ -2,6 +2,7 @@
 \usepackage[margin=2cm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{array}
+\usepackage{subcaption}
 \usepackage{tikzit}
 \input{quantum.tikzstyles}
 \input{quantum.tikzdefs}
@@ -32,7 +33,7 @@
 \section{Covering the symmetric subspace}
 
 \begin{lemma}
-    For all $\theta \in \mathbb{R}$ we have the following partial decomposition of $\ket{+_\theta}^{\otimes 5}$:
+    For each $\theta \in \mathbb{R}$ we have the following partial decomposition of $\ket{+_\theta}^{\otimes 5}$:
     \begin{align}
         \label{eq-m5-general}
         \tikzfig{magic5_general}
@@ -58,7 +59,7 @@
 \end{proof}
 
 \begin{lemma}
-    For all $n$ and $\theta$ we have $\chi(\ket{+_\theta}^{\otimes n}) = O(2^{\alpha n})$, where $\alpha = \log_2(3) / 4$. Moreover, the desired set of stabiliser states does not depend on $\theta$.
+    For each $m \in \mathbb{N}$ and $\theta \in \mathbb{R}$ we have $\chi(\ket{+_\theta}^{\otimes(4m+1)}) \le 2 \cdot 3^m$. Furthermore, the stabiliser states in the decomposition do not depend on $\theta$.
 \end{lemma}
 
 \begin{proof}
@@ -66,7 +67,8 @@
 \end{proof}
 
 \begin{theorem}
-    There is a set of stabiliser states of size $O(2^{\alpha n})$, where $\alpha = \log_2(3) / 4$, spanning the entire symmetric $n$-qubit subspace.
+    \label{th-sym}
+    For each $m \in \mathbb{N}$ we have $\chi(\mathrm{Sym}_{4m+1}) \le 2 \cdot 3^m$. Thus for all $n$, $\chi(\mathrm{Sym}_n) = O(2^{\alpha n})$ for $\alpha := \log_2(3) / 4$.
 \end{theorem}
 
 \begin{proof}
@@ -81,7 +83,8 @@ Let $H_2(p)$ be the binary entropy function, given by
 \end{align*}
 
 \begin{proposition}
-    For all $0 \le k \le n$ we have $\chi(D_{n, k}) \le \binom{n}{k}$. Consequently, if $k / n \to p$ as $n \to \infty$, then
+    \label{prop-Dicke-naive}
+    For each $0 \le k \le n$ we have $\chi(D_{n, k}) \le \binom{n}{k}$. In particular, if $k / n \to p$ as $n \to \infty$, then
     \begin{align}
         \chi(D_{n, k}) \le 2^{(H_2(p)+o(1))n}.
     \end{align}
@@ -92,11 +95,12 @@ Let $H_2(p)$ be the binary entropy function, given by
 \end{proof}
 
 \begin{theorem}
-    For all $0 \le k \le n := 4m + 1$ we have
+    \label{th-Dicke}
+    For each $0 \le k \le n = 4m + 1$ we have
     \begin{align}
         \chi(D_{n, k}) \le \sum_{a = \max(0, m - k)}^m \binom{m}{a} \, 2^{m-a}.
     \end{align}
-    Consequently, if $k / n \to p$ as $n \to \infty$, then
+    In particular, if $k / n \to p$ as $n \to \infty$, then
     \begin{align}
         \chi(D_{n, k}) \le 2^{(\alpha_p + o(1))n}, \quad \alpha_p =
         \begin{cases}
@@ -114,6 +118,19 @@ Let $H_2(p)$ be the binary entropy function, given by
 \section{Discussion}
 
 Benchmarks, conjectures, and future work
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[c]{0.45\textwidth}
+        \includegraphics[width=\textwidth]{figures/Dicke_alpha.png}
+        \caption{asymptotic exponent $\alpha$ in the limit $k / n \to p$}
+    \end{subfigure}
+    \begin{subfigure}[c]{0.45\textwidth}
+        \includegraphics[width=\textwidth]{figures/Dicke_rank_n13.png}
+        \caption{exact values for $n = 13$}
+    \end{subfigure}
+    \caption{Stabiliser rank upper bounds for the Dicke states from Proposition~\ref{prop-Dicke-naive} and Theorems~\ref{th-sym}--\ref{th-Dicke}}
+\end{figure}
 
 \section{Acknowledgements}
 
