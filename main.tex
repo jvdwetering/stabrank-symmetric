@@ -33,7 +33,23 @@
 
 \section{Covering the symmetric subspace}
 
+\begin{proposition}
+    \label{prop-sym-span}
+    The symmetric subspace $\mathrm{Sym}^n$ is $n + 1$-dimensional and is spanned by Dicke states $\{\ket{D^n_k}\}_{k=0,\dots,n}$ as well as by product phase states $\{\ket{+_{\theta_a}}^{\otimes n}\}_{a=0,\dots,n}$ for any distinct $\theta_0, \dots, \theta_n \in \mathbb{R} / 2\pi \mathbb{Z}$. Also, $\chi(\mathrm{Sym}^n) \le \chi(\mathrm{Sym}^{n+1})$.
+\end{proposition}
+
+\begin{proof}
+    Since the amplitudes of any symmetric state are invariant under qubit permutation, they depend only on the Hamming weight of the index and are therefore linear combinations of Dicke states. Note that Dicke states are linearly independent because they have disjoint support. Hence, $\dim \mathrm{Sym}^n = n + 1$. The proposed product states belong to $\mathrm{Sym}^n$ and are linearly independent, because their coefficients in Dicke state basis form the Vandermonde matrix $M_{a,b} = (e^{i\theta_a})^b$. Therefore, they form a basis of $\mathrm{Sym}^n$ as well.
+
+    To show the monotonicity of $\chi(\mathrm{Sym}^n)$, consider the postselection $P := I^{\otimes n} \otimes \bra{0}$. On Dicke states,
+    \begin{align*}
+        P \ket{D^{n+1}_k} \propto \ket{D^n_k} \quad\text{and}\quad P \ket{D^{n+1}_{n+1}} = 0.
+    \end{align*}
+    Therefore $P(\mathrm{Sym}^{n+1}) = \mathrm{Sym}^n$. Applying $P$ term-wise, we get $\chi(\mathrm{Sym}^n) \le \chi(\mathrm{Sym}^{n+1})$.
+\end{proof}
+
 \begin{lemma}
+    \label{lm-m5-general}
     For each $\theta \in \mathbb{R}$ we have the following partial decomposition of $\ket{+_\theta}^{\otimes 5}$:
     \begin{align}
         \label{eq-m5-general}
@@ -65,16 +81,16 @@
 \end{lemma}
 
 \begin{proof}
-    TODO
+    For $m > 0$, we can apply Lemma~\ref{lm-m5-general} to any five $\theta$-phase spiders of $\ket{+_\theta}^{\otimes(4m+1)}$ and represent it as a sum of three terms, each containing some extra Clifford spiders but four less $\theta$-phase spiders. By recursively repeating this process, the initial state is decomposed into $3^m$ terms, each having only one $\theta$-phase spider. We can get rid of it using the identity $\ket{+_\theta} = \ket{0} + e^{i\theta} \ket{1}$, which doubles the number of terms. As a result, we get a decomposition of $\ket{+_\theta}^{\otimes(4m+1)}$ into $2 \cdot 3^m$ Clifford states. Note that these states do not depend on $\theta$, because the same holds for the Clifford part of every term in \eqref{eq-m5-general}.
 \end{proof}
 
 \begin{theorem}
     \label{th-sym}
-    For each $m \in \mathbb{N}$ we have $\chi(\mathrm{Sym}_{4m+1}) \le 2 \cdot 3^m$. Thus for all $n$, $\chi(\mathrm{Sym}_n) = O(2^{\alpha n})$ for $\alpha = \log_2(3) / 4$.
+    For each $m \in \mathbb{N}$ we have $\chi(\mathrm{Sym}^{4m+1}) \le 2 \cdot 3^m$. Thus for all $n$, $\chi(\mathrm{Sym}^n) = O(2^{\alpha n})$ for $\alpha = \log_2(3) / 4$.
 \end{theorem}
 
 \begin{proof}
-    TODO
+    By Proposition~\ref{prop-sym-span}, the states $\{\ket{+_{\theta_a}}^{\otimes(4m+1)}\}_{a=0,\dots,4m+1}$ generate $\mathrm{Sym}^{4m+1}$. By Lemma~\ref{lm-prod-phase}, there are $2 \cdot 3^m$ stabilisers spanning all these states at once; thus, they span $\mathrm{Sym}^{4m + 1}$ as well. This immediately implies that for each $n = 4m + 1$ we have $\chi(\mathrm{Sym}^n) = O(2^{\alpha n})$, where $\alpha = \log_2(3) / 4$. For all other $n$ this follows by the monotonicity of $\chi(\mathrm{Sym}^n)$; see Proposition~\ref{prop-sym-span}.
 \end{proof}
 
 \section{Dicke states}
@@ -86,9 +102,9 @@ Let $H_2(p)$ be the binary entropy function, given by
 
 \begin{proposition}
     \label{prop-Dicke-naive}
-    For each $0 \le k \le n$ we have $\chi(D_{n, k}) \le \binom{n}{k}$. In particular, if $k / n \to p$ as $n \to \infty$, then
+    For each $0 \le k \le n$ we have $\chi(\ket{D^n_k}) \le \binom{n}{k}$. In particular, if $k / n \to p$ as $n \to \infty$, then
     \begin{align}
-        \chi(D_{n, k}) \le 2^{(H_2(p)+o(1))n}.
+        \chi(\ket{D^n_k}) \le 2^{(H_2(p)+o(1))n}.
     \end{align}
 \end{proposition}
 
@@ -100,11 +116,11 @@ Let $H_2(p)$ be the binary entropy function, given by
     \label{th-Dicke}
     For each $0 \le k \le n = 4m + 1$ we have
     \begin{align}
-        \chi(D_{n, k}) \le \sum_{a = \max(0, m - k)}^m \binom{m}{a} \, 2^{m-a}.
+        \chi(\ket{D^n_k}) \le \sum_{a=\max(0,m-k)}^m \binom{m}{a} \, 2^{m-a}.
     \end{align}
     In particular, if $k / n \to p$ as $n \to \infty$, then
     \begin{align}
-        \chi(D_{n, k}) \le 2^{(\alpha_p + o(1))n}, \quad \alpha_p =
+        \chi(\ket{D^n_k}) \le 2^{(\alpha_p+o(1))n}, \quad \alpha_p =
         \begin{cases}
             p + H_2(4p) / 4, & \text{if $p \le 1 / 6$}, \\
             \log_2(3) / 4, & \text{if $1 / 6 \le p \le 5 / 6$}, \\
@@ -138,7 +154,7 @@ TODO comparison of the results
 
 TODO explanation of the search algorithm
 
-\begin{table}
+\begin{table}[htbp]
     \centering
     \begin{tabular}{c|>{\bf}cccc>{\bf}cccc>{\bf}cccc>{\bf}c}
         $n$                                & 1 & 2 & 3 & 4 & 5 & 6 & 7  & 8  & 9  & 10 & 11 & 12 & 13 \\
@@ -149,7 +165,7 @@ TODO explanation of the search algorithm
     \caption{Numerically found stabiliser ranks of the product T and general-phase states. Bold indicates $n = 4m + 1$, where both ranks are in exact correspondence with Lemma~\ref{lm-prod-phase}.}
 \end{table}
 
-\begin{table}
+\begin{table}[htbp]
     \centering
     \begin{tabular}{c|cccccccccccccc}
         \backslashbox{$n$}{$k$} & 0 & 1 & 2  & 3  & 4  & 5  & 6  & 7  & 8  & 9  & 10 & 11 & 12 & 13 \\
@@ -168,7 +184,7 @@ TODO explanation of the search algorithm
         12                      & 1 & 6 & 14 & 18 & 14 & 18 & 12 & 18 & 14 & 18 & 14 & 6  & 1 \\
         13                      & 1 & 7 & 18 & 26 & 21 & 21 & 18 & 18 & 21 & 21 & 26 & 18 & 7 & 1 \\
     \end{tabular}
-    \caption{Numerically found stabiliser ranks of the Dicke states $D_{n, k}$}
+    \caption{Numerically found stabiliser ranks of the Dicke states $\ket{D^n_k}$}
     \label{tb-Dicke}
 \end{table}
 
