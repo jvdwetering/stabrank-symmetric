@@ -90,7 +90,7 @@
 \end{theorem}
 
 \begin{proof}
-    By Proposition~\ref{prop-sym-span}, the states $\{\ket{+_{\theta_a}}^{\otimes(4m+1)}\}_{a=0,\dots,4m+1}$ generate $\mathrm{Sym}^{4m+1}$. By Lemma~\ref{lm-prod-phase}, there are $2 \cdot 3^m$ stabilisers spanning all these states at once; thus, they span $\mathrm{Sym}^{4m + 1}$ as well. This immediately implies that for each $n = 4m + 1$ we have $\chi(\mathrm{Sym}^n) = O(2^{\alpha n})$, where $\alpha = \log_2(3) / 4$. For all other $n$ this follows by the monotonicity of $\chi(\mathrm{Sym}^n)$; see Proposition~\ref{prop-sym-span}.
+    By Proposition~\ref{prop-sym-span}, the states $\{\ket{+_{\theta_a}}^{\otimes(4m+1)}\}_{a=0,\dots,4m+1}$ generate $\mathrm{Sym}^{4m+1}$. By Lemma~\ref{lm-prod-phase}, there are $2 \cdot 3^m$ stabilisers spanning all these states at once; thus, they span $\mathrm{Sym}^{4m + 1}$ as well. This immediately implies that for each $n = 4m + 1$ we have $\chi(\mathrm{Sym}^n) = O(2^{\alpha n})$ for $\alpha = \log_2(3) / 4$. For all other $n$ this follows by the monotonicity of $\chi(\mathrm{Sym}^n)$; see Proposition~\ref{prop-sym-span}.
 \end{proof}
 
 \section{Dicke states}
@@ -102,14 +102,20 @@ Let $H_2(p)$ be the binary entropy function, given by
 
 \begin{proposition}
     \label{prop-Dicke-naive}
-    For each $0 \le k \le n$ we have $\chi(\ket{D^n_k}) \le \binom{n}{k}$. In particular, if $k / n \to p$ as $n \to \infty$, then
+    For each $0 \le k \le n$ we have $\chi(\ket{D^n_k}) \le \binom{n}{k}$. In particular, as $n \to \infty$,
     \begin{align}
-        \chi(\ket{D^n_k}) \le 2^{(H_2(p)+o(1))n}.
+        \chi(\ket{D^n_k}) \le 2^{n(H_2(k/n)+o(1))}.
     \end{align}
+    See the blue line in Figs.~\ref{fig-Dicke-alpha}--\ref{fig-Dicke-rank-n13}.
 \end{proposition}
 
 \begin{proof}
-    TODO
+    Expanding $\ket{D^n_k}$ in the computational basis yields a stabiliser decomposition with $|\mathrm{supp}\,\ket{D^n_k}| = \binom{n}{k}$ terms. As $n \to \infty$, Stirling's approximation gives
+    \begin{align}
+        \label{eq-binom-H2}
+        \log_2 \binom{n}{k} = n(H_2(k / n) + o(1)),
+    \end{align}
+    and the proposition follows.
 \end{proof}
 
 \begin{theorem}
@@ -118,19 +124,42 @@ Let $H_2(p)$ be the binary entropy function, given by
     \begin{align}
         \chi(\ket{D^n_k}) \le \sum_{a=\max(0,m-k)}^m \binom{m}{a} \, 2^{m-a}.
     \end{align}
-    In particular, if $k / n \to p$ as $n \to \infty$, then
+    In particular, as $n \to \infty$,
     \begin{align}
-        \chi(\ket{D^n_k}) \le 2^{(\alpha_p+o(1))n}, \quad \alpha_p =
+        \chi(\ket{D^n_k}) \le 2^{n(\alpha(k/n)+o(1))}, \quad \alpha(p) =
         \begin{cases}
             p + H_2(4p) / 4, & \text{if $p \le 1 / 6$}, \\
             \log_2(3) / 4, & \text{if $1 / 6 \le p \le 5 / 6$}, \\
             1 - p + H_2(4 - 4p) / 4, & \text{if $p \ge 5 / 6$}.
         \end{cases}
     \end{align}
+    See the green line in Figs.~\ref{fig-Dicke-alpha}--\ref{fig-Dicke-rank-n13}.
 \end{theorem}
 
 \begin{proof}
-    TODO
+    Let $z := e^{i\theta}$ be a formal variable. By applying the partial decomposition \eqref{eq-m5-general} as in Lemma~\ref{lm-prod-phase}, we can decompose $\ket{+_\theta}^{\otimes n}$ into $2 \cdot 3^m$ stabiliser terms whose coefficients are polynomials in $z$. Let us write this decomposition explicitly. After applying \eqref{eq-m5-general} recursively $m$ times, we have $3^m$ terms indexed by a partition $A \sqcup B \sqcup C = [m]$: $i \in A$ indicates that on depth $i$, we picked the first term of \eqref{eq-m5-general}, $i \in B, C$ indicate picking the second and third term, respectively. Note that the resulting coefficients are products of the coefficients in \eqref{eq-m5-general} raised to the powers $|A|$, $|B|$, and $|C|$, respectively. Thus, decomposing the final non-Clifford spider $\ket{+_{\theta}} = \ket{0} + z\ket{1}$, we get the following expansion:
+    \begin{align}
+        \label{eq-prod-stab}
+        \ket{+_\theta}^{\otimes n} = \sum_{A \sqcup B \sqcup C = [m]} P_{A,B,C}(z) (\ket{S_{A,B,C}^{(0)}} + z\ket{S_{A,B,C}^{(1)}}), \\
+        \intertext{where}
+        \label{eq-P}
+        P_{A,B,C}(z) = (1 - z^4)^{|A|} (2z(z^2 + 1))^{|B|} (2iz(z^2 - 1))^{|C|}
+    \end{align}
+    and $\{\ket{S_{A,B,C}^{(j)}}\}$ is the collection of $2 \cdot 3^m$ stabiliser states spanning $\mathrm{Sym}^n$.
+
+    On the other hand, we can express $\ket{+_\theta}^{\otimes n}$ as a linear combination of Dicke states:
+    \begin{align}
+        \label{eq-prod-Dicke}
+        \ket{+_\theta}^{\otimes n} = (\ket{0} + z\ket{1})^{\otimes n} = \sum_{k=0}^n z^k \ket{D^n_k}.
+    \end{align}
+    Now compare \eqref{eq-prod-stab} with \eqref{eq-prod-Dicke}. Clearly, the term $(A, B, C, j)$ contributes to $\chi(\ket{D^n_k})$ if and only if the coefficient $P_{A,B,C}(z)[z^{k-j}]$ does not vanish. Let us estimate the number of such $(A, B, C, j)$. By \eqref{eq-P},
+    \begin{align*}
+        P_{A,B,C}(z) = z^{|B|+|C|} Q_{A,B,C}(z^2)
+    \end{align*}
+    for some polynomial $Q_{A,B,C}$. In particular, if $P_{A,B,C}(z)[z^{k-j}] \neq 0$, then $k \ge |B| + |C|$. Also, $j$ is determined by the parity of $k - |B| - |C|$. Since $|A| + |B| + |C| = m$, the condition $k \ge |B| + |C|$ is equivalent to $|A| \ge m - k$. Summing over $a = |A|$, using that there are $2^{m-a}$ bipartitions of $[m] \setminus A$, we get the desired upper bound:
+    \begin{align*}
+        \chi(\ket{D^n_k}) \le |\{(A, B, C) \colon A \sqcup B \sqcup C = [m], |A| \ge m - k\}| = \sum_{a=\max(0,m-k)}^m \binom{m}{a} \, 2^{m-a}.
+    \end{align*}
 \end{proof}
 
 \section{Discussion}
