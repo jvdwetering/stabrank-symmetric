@@ -190,8 +190,7 @@ Let $H_2(p)$ be the binary entropy function, given by
         &=\ 
         \tilde O\left(\max_{a\in[\max(0,m-k);m]} 2^{m (H_2(a/m) + 1-a/m)}\right) \\
         &= \ 
-         \tilde O\left(2^{m \cdot \max_{q\in[l;1]} F(q)}\right), \\
-        &\intertext{where}
+         \tilde O\left(2^{m \cdot \max_{q\in[l;1]} F(q)}\right), \quad \text{where}\\
         q &:= \frac{a}{m}, \qquad l := \max\left(0, 1 - \frac{k}{m}\right), \quad\text{and}\quad F(q) := H_2(q) + 1 - q.
     \end{align*}
     The function $F(q)$ is concave and attains its maximum at $q = 1 / 3$ with the value $F(1 / 3) = \log_2(3)$. Therefore, we have two cases:
@@ -205,7 +204,7 @@ Let $H_2(p)$ be the binary entropy function, given by
                 \chi(\ket{D^n_k}) = \tilde O\left(2^{m \cdot F(l)}\right) = \tilde O\left(2^{n\left(\tfrac{1}{4} H_2\left(1 - \tfrac{4k}{n}\right) + \tfrac{k}{n}\right)}\right) = \tilde O\left(2^{n\alpha(k/n)}\right).
             \end{align*}
     \end{enumerate}
-    Since $k$, $m$, and $n = 4m + 1$ are integers, the inequalities $l < 1 / 3$ and $l \ge 1 / 3$ are equivalent to $k / n \ge 1 / 6$ and $k / n < 1 / 6$, respectively. Then \eqref{eq-Dicke-asymp} holds for $n = 4m + 1$. For all other $n$, choose the smallest $n' = 4m + 1 > n$, so that $\chi(\ket{D^n_k}) \le \chi(\ket{D^{n'}_k})$ by Proposition~\ref{prop-Dicke-elementary}, and apply \eqref{eq-Dicke-asymp} to $n = n'$.
+    Since $k$, $m$, and $n = 4m + 1$ are integers, the inequalities $l < 1 / 3$ and $l \ge 1 / 3$ are equivalent to $k / n \ge 1 / 6$ and $k / n < 1 / 6$, respectively. Then \eqref{eq-Dicke-asymp} holds for $n = 4m + 1$ (use $H_2(1-4p)=H_2(4p)$ to get the formula in \eqref{eq-Dicke-asymp}). For all other $n$, choose the smallest $n' = 4m + 1 > n$, so that $\chi(\ket{D^n_k}) \le \chi(\ket{D^{n'}_k})$ by Proposition~\ref{prop-Dicke-elementary}, and apply \eqref{eq-Dicke-asymp} to $n = n'$.
 \end{proof}
 
 \section{Discussion}
