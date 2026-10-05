@@ -16,17 +16,17 @@
 		\node [style=Z phase dot] (13) at (-2, -1) {$\pi$};
 		\node [style=Z phase dot] (14) at (-2, -2) {$\pi$};
 		\node [style=none] (15) at (0, 0) {$=$};
-		\node [style=Z phase dot] (16) at (2, 0) {$\theta + \pi$};
-		\node [style=Z phase dot] (17) at (2, 1) {$\theta + \pi$};
-		\node [style=Z phase dot] (18) at (2, 2) {$\theta + \pi$};
-		\node [style=Z phase dot] (19) at (2, -1) {$\theta + \pi$};
-		\node [style=Z phase dot] (20) at (2, -2) {$\theta + \pi$};
-		\node [style=none] (21) at (3, 2) {};
-		\node [style=none] (22) at (3, 1) {};
-		\node [style=none] (23) at (3, 0) {};
-		\node [style=none] (24) at (3, -1) {};
-		\node [style=none] (25) at (3, -2) {};
+		\node [style=Z phase dot] (18) at (2, 2) {$\ \theta + \pi~$};
+		\node [style=none] (21) at (3.25, 2) {};
 		\node [style=none] (26) at (0, 0.75) {\small{(sf)}};
+		\node [style=Z phase dot] (27) at (2, 1) {$\ \theta + \pi~$};
+		\node [style=none] (28) at (3.25, 1) {};
+		\node [style=Z phase dot] (29) at (2, 0) {$\ \theta + \pi~$};
+		\node [style=none] (30) at (3.25, 0) {};
+		\node [style=Z phase dot] (31) at (2, -1) {$\ \theta + \pi~$};
+		\node [style=none] (32) at (3.25, -1) {};
+		\node [style=Z phase dot] (33) at (2, -2) {$\ \theta + \pi~$};
+		\node [style=none] (34) at (3.25, -2) {};
 	\end{pgfonlayer}
 	\begin{pgfonlayer}{edgelayer}
 		\draw (2) to (7.center);
@@ -35,9 +35,9 @@
 		\draw (3) to (8.center);
 		\draw (4) to (9.center);
 		\draw (18) to (21.center);
-		\draw (17) to (22.center);
-		\draw (16) to (23.center);
-		\draw (19) to (24.center);
-		\draw (20) to (25.center);
+		\draw (27) to (28.center);
+		\draw (29) to (30.center);
+		\draw (31) to (32.center);
+		\draw (33) to (34.center);
 	\end{pgfonlayer}
 \end{tikzpicture}

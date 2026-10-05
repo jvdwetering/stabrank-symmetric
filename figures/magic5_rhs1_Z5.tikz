@@ -14,7 +14,7 @@
 		\node [style=none] (26) at (-1.25, -2) {};
 		\node [style=none] (27) at (0, 0) {$=$};
 		\node [style=none] (28) at (0, 0.75) {\small{(sf)}};
-		\node [style=Z phase dot] (29) at (2, 0) {$\theta + \pi$};
+		\node [style=Z phase dot] (29) at (2, 0) {$\ \theta + \pi~$};
 		\node [style=Z phase dot] (30) at (3.5, 0) {$\pi$};
 		\node [style=none] (14) at (4.5, 0) {};
 		\node [style=none] (15) at (4.5, 1) {};
@@ -25,10 +25,10 @@
 	\begin{pgfonlayer}{edgelayer}
 		\draw (12) to (13);
 		\draw (13) to (19);
-		\draw [looseness=0.75, bend left] (13) to (11);
-		\draw [looseness=0.75, bend left] (13) to (10);
-		\draw [looseness=0.75, bend right] (13) to (20);
-		\draw [looseness=0.75, bend right] (13) to (21);
+		\draw [bend left, looseness=0.75] (13) to (11);
+		\draw [bend left, looseness=0.75] (13) to (10);
+		\draw [bend right, looseness=0.75] (13) to (20);
+		\draw [bend right, looseness=0.75] (13) to (21);
 		\draw (10) to (22.center);
 		\draw (11) to (23.center);
 		\draw (19) to (24.center);
@@ -36,9 +36,9 @@
 		\draw (21) to (26.center);
 		\draw (29) to (30);
 		\draw (30) to (14.center);
-		\draw [looseness=0.75, bend left] (30) to (15.center);
-		\draw [looseness=0.75, bend left] (30) to (16.center);
-		\draw [looseness=0.75, bend right] (30) to (17.center);
-		\draw [looseness=0.75, bend right] (30) to (18.center);
+		\draw [bend left, looseness=0.75] (30) to (15.center);
+		\draw [bend left, looseness=0.75] (30) to (16.center);
+		\draw [bend right, looseness=0.75] (30) to (17.center);
+		\draw [bend right, looseness=0.75] (30) to (18.center);
 	\end{pgfonlayer}
 \end{tikzpicture}
