@@ -38,7 +38,6 @@
     \label{prop-sym-span}
     The symmetric subspace $\mathrm{Sym}^n$ is $n + 1$-dimensional and is spanned by Dicke states $\{\ket{D^n_k}\}_{k=0,\dots,n}$ as well as by product phase states $\{\ket{+_{\theta_a}}^{\otimes n}\}_{a=0,\dots,n}$ for any distinct $\theta_0, \dots, \theta_n \in \mathbb{R} / 2\pi \mathbb{Z}$. In addition, $\chi(\mathrm{Sym}^n) \le \chi(\mathrm{Sym}^{n+1})$.
 \end{proposition}
-
 \begin{proof}
     Since the amplitudes of any symmetric state are invariant under qubit permutation, they depend only on the Hamming weight of the index and are therefore linear combinations of Dicke states. Note that Dicke states are linearly independent because they have disjoint support. Hence, $\dim (\mathrm{Sym}^n) = n + 1$. The proposed product states belong to $\mathrm{Sym}^n$ and are linearly independent, because their coefficients in Dicke state basis form the Vandermonde matrix $M_{a,b} = (e^{i\theta_a})^b$. Therefore, they form a basis of $\mathrm{Sym}^n$ as well.
 
@@ -57,7 +56,6 @@
         \tikzfig{magic5_general}
     \end{align}
 \end{lemma}
-
 \begin{proof}
     Let us present a graphical proof of \eqref{eq-m5-general} that avoids direct amplitude computation. First, note that all $2^5$ amplitudes of these states are polynomials in $e^{i\theta}$ of degree $\le 5$. Therefore, it suffices to check \eqref{eq-m5-general} for 6 different values of $\theta \bmod 2\pi$; we consider $\theta = 0, \pi, \frac{\pi}{2}, \frac{3\pi}{2}, \frac{\pi}{4}, \frac{5\pi}{4}$.
 
@@ -82,7 +80,7 @@
     For each $m \in \mathbb{N}$ and $\theta \in \mathbb{R}$ we have $\chi(\ket{+_\theta}^{\otimes(4m+1)}) \le 2 \cdot 3^m$. Furthermore, the stabiliser states in the decomposition do not depend on $\theta$.
 \end{lemma}
 \begin{proof}
-    For $m > 0$, we can apply Lemma~\ref{lm-m5-general} to any five $\theta$-phase spiders of $\ket{+_\theta}^{\otimes(4m+1)}$ and represent it as a sum of three terms, each containing some extra Clifford spiders but four less $\theta$-phase spiders. By recursively repeating this process, the initial state is decomposed into $3^m$ terms, each having only one $\theta$-phase spider. We can get rid of it using the identity $\ket{+_\theta} = \ket{0} + e^{i\theta} \ket{1}$, which doubles the number of terms. As a result, we get a decomposition of $\ket{+_\theta}^{\otimes(4m+1)}$ into $2 \cdot 3^m$ Clifford states. Note that for different $\theta$, the only difference in these decompositions is in the coefficients: the actual stabilizer states in the decomposition are alwaysy the same. 
+    For $m > 0$, we can apply Lemma~\ref{lm-m5-general} to any five $\theta$-phase spiders of $\ket{+_\theta}^{\otimes(4m+1)}$ and represent it as a sum of three terms, each containing some extra Clifford spiders but four less $\theta$-phase spiders. By recursively repeating this process, the initial state is decomposed into $3^m$ terms, each having only one $\theta$-phase spider. We can get rid of it using the identity $\ket{+_\theta} = \ket{0} + e^{i\theta} \ket{1}$, which doubles the number of terms. As a result, we get a decomposition of $\ket{+_\theta}^{\otimes(4m+1)}$ into $2 \cdot 3^m$ Clifford states. Note that for different $\theta$, the only difference in these decompositions is in the coefficients: the actual stabilizer states in the decomposition are always the same.
 \end{proof}
 
 \begin{theorem}
@@ -102,7 +100,6 @@
         \chi(\ket{D^n_k}) = \chi(\ket{D^n_{n-k}}) \quad\text{and}\quad \chi(\ket{D^n_k}) \ge \max(\chi(\ket{D^{n-1}_k}), \chi(\ket{D^{n-1}_{k-1}})).
     \end{align*}
 \end{proposition}
-
 \begin{proof}
     The first part follows from the identity $\ket{D^n_{n-k}} = X^{\otimes n} \ket{D^n_k}$: flipping the bitstrings with sum $k$ results in bitstrings with sum $n - k$ and vice versa, and hence any decomposition of $\ket{D^n_{n-k}}$ corresponds to a decomposition of $\ket{D^n_{k}}$. The second part follows by the postselection argument as in the proof of Proposition~\ref{prop-sym-span}, applied to $\ket{D^n_k}$ and $\ket{D^n_{n-k}}$.
 \end{proof}
@@ -148,30 +145,29 @@ Let $H_2(p)$ be the binary entropy function, given by
         \label{eq-P}
         P_{A,B,C}(z) = (1 - z^4)^{|A|} (2z(z^2 + 1))^{|B|} (2iz(z^2 - 1))^{|C|}
     \end{align}
-    where the sum is over all $3^n$ partitions
-    and each $\{\ket{S_{A,B,C}^{(j)}}\}$ is the particular stabiliser state corresponding to that partition and final choice $j=0,1$. This collection of $2 \cdot 3^m$ stabiliser states spans $\mathrm{Sym}^n$, but other than that their specific form will not be important to us.
+    where the sum is over all $3^m$ partitions and each $\{\ket{S_{A,B,C}^{(j)}}\}$ is the particular stabiliser state corresponding to that partition and final choice $j=0,1$. This collection of $2 \cdot 3^m$ stabiliser states spans $\mathrm{Sym}^n$, but other than that their specific form will not be important to us.
 
     On the other hand, we can also express $\ket{+_\theta}^{\otimes n}$ as a linear combination of Dicke states:
     \begin{align}
         \label{eq-prod-Dicke}
         \ket{+_\theta}^{\otimes n} = (\ket{0} + z\ket{1})^{\otimes n} = \sum_{k=0}^n z^k \ket{D^n_k}.
     \end{align}
-    The expressions \eqref{eq-prod-stab} and \eqref{eq-prod-Dicke} are equal, and are polynomials in $z$. We hence see that $\ket{D^n_k}$ must be equal to the sum of stabilizer terms in \eqref{eq-prod-stab} whose polynomial prefactor is $z^k$. In particular, the term labelled by $(A, B, C, j)$ contributes to $\chi(\ket{D^n_k})$ if and only if the coefficient $P_{A,B,C}(z)[z^{k-j}]$ does not vanish. We will estimate the number of such $(A, B, C, j)$, which will give an upper bound on the stabiliser rank of $\ket{D^n_k}$. 
+    The expressions \eqref{eq-prod-stab} and \eqref{eq-prod-Dicke} are equal, and are polynomials in $z$. We hence see that $\ket{D^n_k}$ must be equal to the sum of stabilizer terms in \eqref{eq-prod-stab} whose polynomial prefactor is $z^k$. In particular, the term labelled by $(A, B, C, j)$ contributes to $\chi(\ket{D^n_k})$ if and only if the coefficient $P_{A,B,C}(z)[z^{k-j}]$ does not vanish. We will estimate the number of such $(A, B, C, j)$, which will give an upper bound on the stabiliser rank of $\ket{D^n_k}$.
 
     Note that we can factor \eqref{eq-P} as follows:
     \begin{align*}
         P_{A,B,C}(z) = z^{|B|+|C|} Q_{A,B,C}(z^2),
     \end{align*}
-    where $Q_{A,B,C}$ is some polynomial which contains a non-zero constant term. In particular, the lowest degree term of $P_{A,B,C}(z)$ is of degree $|B|+|C|$, so that if $k<|B|+|C|$, then this term cannot contribute to $\ket{D^n_k}$. Hence, a term contributes iff $k\geq |B|+|C|$. Note furthermore that if $|B|+|C|$ is even, that then $P_{A,B,C}(z)$ only contains even powers of $z$, and vice versa. We note then that depending on the parity of $k$ and $|B|+|C|$, precisely one of the two terms in $P_{A,B,C}(z)\ket{S_{A,B,C}^{(0)}} + zP_{A,B,C}(z)\ket{S_{A,B,C}^{(1)}}$ can contribute to $\ket{D^n_k}$, so that $j$ is completely determined by the parity of $k - |B| - |C|$. 
+    where $Q_{A,B,C}$ is some polynomial which contains a non-zero constant term. In particular, the lowest degree term of $P_{A,B,C}(z)$ is of degree $|B|+|C|$, so that if $k<|B|+|C|$, then this term cannot contribute to $\ket{D^n_k}$. Hence, a term contributes only when $k\geq |B|+|C|$. Note furthermore that if $|B|+|C|$ is even, that then $P_{A,B,C}(z)$ only contains even powers of $z$, and vice versa. We note then that depending on the parity of $k$ and $|B|+|C|$, precisely one of the two terms in $P_{A,B,C}(z)\ket{S_{A,B,C}^{(0)}} + zP_{A,B,C}(z)\ket{S_{A,B,C}^{(1)}}$ can contribute to $\ket{D^n_k}$, so that $j$ is completely determined by the parity of $k - |B| - |C|$.
 
     Since $|A| + |B| + |C| = m$, the condition $k \ge |B| + |C|$ is equivalent to $|A| \ge m - k$. Summing over the size of the $A$ partition $a = |A|$ and using that there are $2^{m-a}$ bipartitions of $[m] \setminus A$ that form valid options for $B$ and $C$, we get the desired upper bound:
     \begin{align*}
-        \chi(\ket{D^n_k}) \le |\{(A, B, C) \colon A \sqcup B \sqcup C = [m], |A| \ge m - k\}| = \sum_{a=\max(0,m-k)}^m \binom{m}{a} \, 2^{m-a}. 
+        \chi(\ket{D^n_k}) \le |\{(A, B, C) \colon A \sqcup B \sqcup C = [m], |A| \ge m - k\}| = \sum_{a=\max(0,m-k)}^m \binom{m}{a} \, 2^{m-a}.
     \end{align*}
 \end{proof}
 
 \begin{corollary}
-    We can upper bound $\chi(\ket{D^n_k})$ asymptotically for all $n, k$ uniformly as follows, where we let $p:=n/k$:
+    We can upper bound $\chi(\ket{D^n_k})$ asymptotically for all $n, k$ uniformly as follows, where we let $p:=k/n$:
     \begin{align}
         \label{eq-Dicke-asymp}
         \chi(\ket{D^n_k}) = \tilde O\left(2^{n\alpha(k/n)}\right), \quad \alpha(p) =
@@ -187,10 +183,10 @@ Let $H_2(p)$ be the binary entropy function, given by
     To prove \eqref{eq-Dicke-asymp}, we may assume $k \le n / 2$; the case $k \ge n / 2$ then follows by symmetry (see Proposition~\ref{prop-Dicke-elementary}). We estimate the sum~\eqref{eq-Dicke-ub} with its maximum term (ignoring the $O(m)$ prefactor) and apply \eqref{eq-binom-H2} to get
     \begin{align*}
         \chi(\ket{D^n_k}) \ &=\  \tilde O\left(\max_{a\in[\max(0,m-k);m]} \binom{m}{a} \, 2^{m-a}\right) \\
-        &=\ 
+        &=\
         \tilde O\left(\max_{a\in[\max(0,m-k);m]} 2^{m (H_2(a/m) + 1-a/m)}\right) \\
-        &= \ 
-         \tilde O\left(2^{m \cdot \max_{q\in[l;1]} F(q)}\right), \quad \text{where}\\
+        &= \
+        \tilde O\left(2^{m \cdot \max_{q\in[l;1]} F(q)}\right), \quad \text{where}\\
         q &:= \frac{a}{m}, \qquad l := \max\left(0, 1 - \frac{k}{m}\right), \quad\text{and}\quad F(q) := H_2(q) + 1 - q.
     \end{align*}
     The function $F(q)$ is concave and attains its maximum at $q = 1 / 3$ with the value $F(1 / 3) = \log_2(3)$. Therefore, we have two cases:
