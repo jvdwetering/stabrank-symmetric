@@ -1,0 +1,44 @@
+\begin{tikzpicture}
+	\begin{pgfonlayer}{nodelayer}
+		\node [style=Z phase dot] (0) at (-7, -0.101) {$\frac\pi4$};
+		\node [style=none] (1) at (-7, 0.25) {};
+		\node [style=Z phase dot] (2) at (-6.375, -0.101) {$\frac\pi4$};
+		\node [style=none] (3) at (-6.375, 0.25) {};
+		\node [style=Z phase dot] (10) at (-5.125, -0.101) {$\frac\pi4$};
+		\node [style=none] (11) at (-5.125, 0.25) {};
+		\node [style=none] (12) at (-5.75, 0.012) {...};
+		\node [style=none] (13) at (-4.5, 0.012) {$=$};
+		\node [style=Z phase dot] (14) at (-3.5, 0.149) {$\frac\pi4$};
+		\node [style=none] (15) at (-3.5, 0.5) {};
+		\node [style=Z phase dot] (16) at (-2.875, 0.149) {$\frac\pi4$};
+		\node [style=none] (17) at (-2.875, 0.5) {};
+		\node [style=Z dot] (18) at (-1.95, -0.488) {};
+		\node [style=Z phase dot] (19) at (-2.25, 0.149) {$\frac\pi4$};
+		\node [style=none] (20) at (-2.25, 0.5) {};
+		\node [style=Z phase dot] (21) at (-1.625, 0.149) {$\frac\pi4$};
+		\node [style=none] (22) at (-1.625, 0.5) {};
+		\node [style=Z phase dot] (23) at (-1, 0.149) {$\frac\pi4$};
+		\node [style=none] (24) at (-1, 0.5) {};
+		\node [style=Z phase dot] (25) at (-0.375, 0.149) {$\frac\pi4$};
+		\node [style=none] (26) at (-0.375, 0.5) {};
+		\node [style=none] (27) at (0.25, 0.012) {$=$};
+		\node [style=none] (28) at (0.75, 0.012) {$\frac12$};
+	\end{pgfonlayer}
+	\begin{pgfonlayer}{edgelayer}
+		\draw (1.center) to (0);
+		\draw (3.center) to (2);
+		\draw (11.center) to (10);
+		\draw (15.center) to (14);
+		\draw (17.center) to (16);
+		\draw [style=hadamard edge, in=-75, out=180] (18) to (14);
+		\draw [style=hadamard edge, in=-75, out=165] (18) to (16);
+		\draw (20.center) to (19);
+		\draw (22.center) to (21);
+		\draw (24.center) to (23);
+		\draw (26.center) to (25);
+		\draw [style=hadamard edge, in=-90, out=135] (18) to (19);
+		\draw [style=hadamard edge, in=45, out=-90] (21) to (18);
+		\draw [style=hadamard edge, in=-105, out=15] (18) to (23);
+		\draw [style=hadamard edge, in=-105, out=0] (18) to (25);
+	\end{pgfonlayer}
+\end{tikzpicture}

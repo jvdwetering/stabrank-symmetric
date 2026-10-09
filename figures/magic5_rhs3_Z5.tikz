@@ -1,7 +1,7 @@
 \begin{tikzpicture}
 	\begin{pgfonlayer}{nodelayer}
 		\node [style=Z phase dot] (30) at (-6.75, 0) {$\theta$};
-		\node [style=Z phase dot] (31) at (-5.5, 0) {$-\frac{\pi}{2}$};
+		\node [style=Z phase dot] (31) at (-5.5, 0) {$\ \text{-}\frac{\pi}{2}~$};
 		\node [style=X phase dot] (32) at (-4.25, 0) {$\pi$};
 		\node [style=Z phase dot] (33) at (-3, 0) {$\frac{\pi}{2}$};
 		\node [style=Z phase dot] (34) at (-3, 1) {$\frac{\pi}{2}$};
@@ -21,7 +21,7 @@
 		\node [style=none] (43) at (0, 0) {$=$};
 		\node [style=none] (44) at (0, 0.75) {\small{(sf)}};
 		\node [style=Z phase dot] (45) at (2, 0) {$\theta + \pi$};
-		\node [style=Z phase dot] (46) at (3.5, 0) {$-\frac{\pi}{2}$};
+		\node [style=Z phase dot] (46) at (3.5, 0) {$\ \text{-}\frac{\pi}{2}~$};
 		\node [style=X phase dot] (47) at (6, 0) {$\pi$};
 		\node [style=Z phase dot] (48) at (7.25, 0) {$\pi$};
 		\node [style=Z phase dot] (49) at (7.25, 1) {$\pi$};
@@ -41,8 +41,8 @@
 		\node [style=Z phase dot] (63) at (4.75, 0) {$\pi$};
 		\node [style=none] (64) at (10.25, 0) {$=$};
 		\node [style=none] (65) at (10.25, 0.75) {\small{($\pi$)}};
-		\node [style=Z phase dot] (66) at (13, 0) {$\theta + \pi$};
-		\node [style=Z phase dot] (67) at (14.5, 0) {$-\frac{\pi}{2}$};
+		\node [style=Z phase dot] (66) at (13, 0) {$\ \theta + \pi~$};
+		\node [style=Z phase dot] (67) at (14.55, 0) {$\ \text{-}\frac{\pi}{2}~$};
 		\node [style=X phase dot] (68) at (15.75, 0) {$\pi$};
 		\node [style=Z phase dot] (69) at (17, 0) {$\frac{\pi}{2}$};
 		\node [style=Z phase dot] (70) at (17, 1) {$\frac{\pi}{2}$};
@@ -60,10 +60,10 @@
 		\draw (30) to (31);
 		\draw (31) to (32);
 		\draw (32) to (33);
-		\draw [looseness=0.75, bend left] (32) to (34);
-		\draw [looseness=0.75, bend left] (32) to (35);
-		\draw [looseness=0.75, bend right] (32) to (36);
-		\draw [looseness=0.75, bend right] (32) to (37);
+		\draw [bend left, looseness=0.75] (32) to (34);
+		\draw [bend left, looseness=0.75] (32) to (35);
+		\draw [bend right, looseness=0.75] (32) to (36);
+		\draw [bend right, looseness=0.75] (32) to (37);
 		\draw (35) to (38.center);
 		\draw (34) to (39.center);
 		\draw (33) to (40.center);
@@ -72,10 +72,10 @@
 		\draw (45) to (46);
 		\draw (46) to (47);
 		\draw (47) to (48);
-		\draw [looseness=0.75, bend left] (47) to (49);
-		\draw [looseness=0.75, bend left] (47) to (50);
-		\draw [looseness=0.75, bend right] (47) to (51);
-		\draw [looseness=0.75, bend right] (47) to (52);
+		\draw [bend left, looseness=0.75] (47) to (49);
+		\draw [bend left, looseness=0.75] (47) to (50);
+		\draw [bend right, looseness=0.75] (47) to (51);
+		\draw [bend right, looseness=0.75] (47) to (52);
 		\draw (50) to (58.center);
 		\draw (49) to (59.center);
 		\draw (48) to (60.center);
@@ -84,10 +84,10 @@
 		\draw (66) to (67);
 		\draw (67) to (68);
 		\draw (68) to (69);
-		\draw [looseness=0.75, bend left] (68) to (70);
-		\draw [looseness=0.75, bend left] (68) to (71);
-		\draw [looseness=0.75, bend right] (68) to (72);
-		\draw [looseness=0.75, bend right] (68) to (73);
+		\draw [bend left, looseness=0.75] (68) to (70);
+		\draw [bend left, looseness=0.75] (68) to (71);
+		\draw [bend right, looseness=0.75] (68) to (72);
+		\draw [bend right, looseness=0.75] (68) to (73);
 		\draw (71) to (74.center);
 		\draw (70) to (75.center);
 		\draw (69) to (76.center);

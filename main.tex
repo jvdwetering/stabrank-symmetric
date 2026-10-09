@@ -52,17 +52,32 @@ We have also implemented an improved numerical search for stabiliser decompositi
 
 \section{Preliminaries}
 
+In these preliminaries we recall the notion of stabiliser rank and the best-known stabiliser decompositions of $\ket{T}$, $\ket{+_\theta}$ and Dicke states $\ket{D^n_k}$. We also recap basic definitions regarding ZX-diagrams and how they can be used to represent partial stabiliser decompositions.
+
+\subsection{Stabiliser rank}
+
+A \emph{stabiliser} state is an $n$-qubit stabiliser state that is stabilised by $n$ independent Pauli unitaries. More conveniently for us, a stabiliser state is any state that can be produced starting from $\ket{0\cdots 0}$ and applying the \emph{Clifford} unitaries CNOT, Hadamard and $S$ to it. Stabiliser states include all the computational basis states, $\ket{+}$, the Bell states and any graph state. We will denote the set of $n$-qubit stabiliser states by $\mathrm{Stab}_n$.
+
+The stabiliser states span the space of all quantum states. Hence, given a state $\ket{\psi}\in (\mathbb{C}^2)^{\otimes n} \cong \mathbb{C}^{2^n}$, we can find a \emph{stabiliser decomposition}
+\[
+    \ket{\psi} \ = \ \sum_{j=1}^l \lambda_j \ket{\phi_j} \qquad \ket{\phi_j} \in \mathrm{Stab}_n
+\]
+We will refer to the $\lambda_j$ as the \emph{stabiliser coefficients} or \emph{prefactors} of a stabiliser decomposition. The number of terms $l$ is the \emph{rank} of this decomposition. The minimal rank amongst all stabiliser decompositions of $\ket{\psi}$ is called the \emph{stabiliser rank} of $\ket{\psi}$ and we denote this by $\chi(\ket{\psi})$. Note that trivially $\chi(\ket{\psi})\leq 2^n$ for all states $\ket{\psi}$, as we can just take the basis $\ket{\vec x}$, $\vec x\in\{0,1\}^n$ as the terms in the decomposition. It is known that for a dense set of quantum states we have $\chi(\ket{\psi}) = \Omega(2^n)$, and so they cannot be decomposed into a `sparse' set of stabiliser terms. For any subspace of states $S$ we will also let $\chi(S)$ denote the minimum number of stabiliser states needed to span the entirety of $S$.
+
+\subsection{Symmetric states and Dicke states}
+
 To repeat from the introduction, the states we will be interested in are the following:
 \begin{align*}
     \ket{T} \ := \ \ket{0} + e^{i\frac\pi4}\ket{1} \\
     \ket{+_\theta} \ := \ \ket{0} + e^{i\theta}\ket{1} \\
-    \ket{D^n_k}
+    \ket{D^n_k} \ := \ \sum_{\substack{\vec x \in \{0,1\}^n\\ |\vec x|=k}} \ket{\vec x}
 \end{align*}
+Here $|\vec x|$ denotes the Hamming weight of a bit string.
 
-The partial decompositions we will use are best represented in the \emph{ZX-calculus} and so we will keep a brief overview on just the parts of that representation we will require. For a full introduction see~\cite{reviewarticle,book}
+The best-known decomposition of $n$ copies of $\ket{T}$ for large $n$ requires $O(1)2^{\alpha n}$ terms where $\alpha = (\log_2 3)/4 \approx 0.396$, and hence $\chi(\ket{T}^{\otimes n}) = O(2^{\alpha n})$. We will explain in more detail where this comes from below. We will refer to the constant $\alpha$ in an expression $2^{\alpha n}$ as the \emph{scaling factor}. The best-known decomposition of $\ket{+_\theta}^{\otimes n}$ gives a scaling factor of TODO.
 
-\section{Covering the symmetric subspace}
-
+The reason these states have better-than-trivial decompositions is because they are product states, or more generally, they are \emph{symmetric} states. We say an $n$-qubit quantum state is symmetric when it is invariant under any permutation of its qubits. We denote the space of symmetric $n$-qubit states by $\mathrm{Sym}^n$. 
+% A basis of this space is given by the \emph{Dicke states} $\ket{D^n_k}$. In particular, $\dim \mathrm{Sym}^n = n+1$.
 \begin{proposition}
     \label{prop-sym-span}
     The symmetric subspace $\mathrm{Sym}^n$ is $n + 1$-dimensional and is spanned by Dicke states $\{\ket{D^n_k}\}_{k=0,\dots,n}$ as well as by product phase states $\{\ket{+_{\theta_a}}^{\otimes n}\}_{a=0,\dots,n}$ for any distinct $\theta_0, \dots, \theta_n \in \mathbb{R} / 2\pi \mathbb{Z}$. In addition, $\chi(\mathrm{Sym}^n) \le \chi(\mathrm{Sym}^{n+1})$.
@@ -77,9 +92,60 @@ The partial decompositions we will use are best represented in the \emph{ZX-calc
     Therefore $P(\mathrm{Sym}^{n+1}) = \mathrm{Sym}^n$. Applying $P$ term-wise, we get $\chi(\mathrm{Sym}^n) \le \chi(\mathrm{Sym}^{n+1})$.
 \end{proof}
 
-\begin{lemma}[General Magic-5]
+For $\ket{D^n_k}$ we note that the number of $\ket{\vec x}$ in its superposition equals $\binom{n}{k}$. Stirling's approximation gives
+\begin{align}
+    \label{eq-binom-H2}
+    \log_2 \binom{n}{k} = nH_2(k / n) + O(\log n),
+\end{align}
+where $H_2(p)$ is the binary entropy function given by
+\begin{align*}
+    H_2(p) := -p \log_2(p) - (1 - p) \log_2(1 - p).
+\end{align*}
+
+Hence, we see that we can bound the stabiliser rank of Dicke states as follows:
+\begin{proposition}
+    \label{prop-Dicke-supp}
+    For each $0 \le k \le n$ we have $\chi(\ket{D^n_k}) \le \binom{n}{k}$. Thus for all $n, k$ uniformly,
+    \begin{align*}
+        \chi(\ket{D^n_k}) = \tilde O\left(2^{nH_2(k/n)}\right).
+    \end{align*}
+    Here $\tilde O$ denotes an asymptotic expression that suppresses polynomial factors.
+    % See the blue line in Figs.~\ref{fig-Dicke-alpha}--\ref{fig-Dicke-rank-n13}.
+\end{proposition}
+For a fixed ``weight ratio'' $p:=k/n$ we see then that Dicke states have a scaling factor $H_2(p)$ that goes to zero as $p$ goes to zero.
+
+\subsection{The ZX-calculus and partial decompositions}
+
+To explain the best decomposition for $\ket{T}^{\otimes n}$ and the partial decomposition we find later we will use the \emph{ZX-calculus} and so we will keep a brief overview on just the parts of that representation we will require. For a full introduction see~\cite{reviewarticle,book}.
+
+ZX-diagrams are tensor networks built out of two types of generating symmetric tensors, called respectively \emph{Z-spiders} and \emph{X-spiders}:
+\begin{align}
+    \tikzfig{Zsp-a} \ \ &= \ \ \ketbra{0\cdots 0}{0\cdots 0} + e^{i\alpha} \ketbra{1\cdots 1}{1\cdots 1} \\
+    \tikzfig{Xsp-a} \ \ &= \ \ \ketbra{+\cdots +}{+\cdots +} + e^{i\alpha} \ketbra{-\cdots -}{-\cdots -}
+\end{align}
+Spiders can have any number of inputs and outputs (including zero). Some special cases include $\tikzfig{ket-0} = \sqrt{2}\ket{0}$, $\tikzfig{ket-1} = \sqrt{2}\ket{1}$, $\tikzfig{ket-+} = \sqrt{2}\ket{+}$, $\tikzfig{ket--} = \sqrt{2}\ket{-}$. The Paulis are represented as $Z = \tikzfig{Z}$ and $X = \tikzfig{X}$. We represent the unnormalised states $\ket{+_\theta} = \ket{0} + e^{i\theta} \ket{1}$ as a ZX-diagram by $\tikzfig{ket-theta}$.
+
+In~\cite{qassim} a 3-term decomposition of the $6$-qubit CAT state $\ket{T}\otimes\cdots \otimes \ket{T} + Z\ket{T}\otimes\cdots\otimes Z\ket{T}$ was given that can be represented in the ZX-calculus as follows~\cite{kissinger2022classical}:
+\[
+    \tikzfig{cat-6-decomp}
+\]
+Here the blue dotted lines represent \emph{Hadamard edges} where a Hadamard is applied between the spiders.
+We note that a ZX-diagram represents a stabiliser state iff it has no inputs and all the phases occuring on spiders are multiples of $\frac\pi2$, so that right-hand side indeed corresponds to a sum of three stabiliser states. It was realised in~\cite{kissinger2022classical} that this decomposition can be used to produce a decomposition for the product state $\ket{T}^{\otimes 5}$ as follows:
+\begin{equation}\label{eq:magic-5-decomp}
+    \tikzfig{magic-state-5-decomp}  
+\end{equation}
+Here the first equality is an equality that can be proven in the ZX-calculus: a CAT state post-selected by $\bra{T}$ decomposes into a product state $\ket{T}^{\otimes 5}$ (we will be using some rewrites of the ZX-calculus in some proofs in this paper, see~\cite{kissinger2022classical} for a reference). This shows that $\ket{T}^{\otimes 5}$ decomposes into three terms that are not fully stabiliser states, but only require fewer non-Clifford resources to write down. Effectively this means that if we have a larger number of product states $\ket{T}^{\otimes n}$, we can iteratively apply this \emph{partial} decomposition to reduce the number of $T$-like phases in the diagram by 4, at a cost of multiplying the number of diagrams by 3. This then allows us to reduce the number of $T$ like phases until we have fewer than 5 of them left and we can no longer apply this decomposition. Hence, we get the bound $\chi(\ket{T}^{\otimes n}) \leq \chi(\ket{T}^{ \otimes 4 }) 3^{n/4} = O(2^{\alpha n})$ with $\alpha=(\log_2 3)/4$.
+
+
+\section{Results}
+
+\subsection{Decomposing arbitrary symmetric states}
+
+The first of our main results is a generalisation of the partial decomposition for decomposing copies of $\ket{+}$ to allow decomposing arbitrary $\ket{+_\theta}$.
+
+\begin{lemma}
     \label{lm-m5-general}
-    For each $\theta \in \mathbb{R}$ we have the following partial decomposition of $\ket{+_\theta}^{\otimes 5}$:
+    For each $\theta \in \mathbb{R}$ we have the following partial decomposition of~$\ket{+_\theta}^{\otimes 5}$:
     \begin{align}
         \label{eq-m5-general}
         \tikzfig{magic5_general}
@@ -97,11 +163,11 @@ The partial decompositions we will use are best represented in the \emph{ZX-calc
     \end{align*}
     The minus signs in the last two terms combine with the scalar pre-factor in the correct way so that we indeed still have the same decomposition.
 
-    Therefore, it remains to consider $\theta = 0, \frac{\pi}{2}, \frac{\pi}{4}$. For $\theta = 0$, only the second term in \eqref{eq-m5-general} is nonzero, and the identity collapses to a single state-copy:
+    Therefore, it remains to consider $\theta = 0, \frac{\pi}{2}, \frac{\pi}{4}$. For $\theta = 0$, only the second term in \eqref{eq-m5-general} is nonzero, and the identity collapses to a single application of the state-copy rule from the ZX-calculus:
     \begin{align*}
         \tikzfig{magic5_theta0}.
     \end{align*}
-    For $\theta = \frac{\pi}{2}$, only the third term in \eqref{eq-m5-general} is nonzero, and the identity follows again by state-copy. Finally, for $\theta = \frac{\pi}{4}$, it reduces to the known Magic-5 decomposition \cite[Sec.~4.2]{kissinger2022classical} after colour-changing and applying the $\pi$-rule.
+    For $\theta = \frac{\pi}{2}$, only the third term in \eqref{eq-m5-general} is nonzero, and the identity follows again by fusing some spiders and applying a state-copy rule. Finally, for $\theta = \frac{\pi}{4}$, it reduces to \eqref{eq:magic-5-decomp} after colour-changing and applying the $\pi$-rule.
 \end{proof}
 
 \begin{lemma}
@@ -109,7 +175,7 @@ The partial decompositions we will use are best represented in the \emph{ZX-calc
     For each $m \in \mathbb{N}$ and $\theta \in \mathbb{R}$ we have $\chi(\ket{+_\theta}^{\otimes(4m+1)}) \le 2 \cdot 3^m$. Furthermore, the stabiliser states in the decomposition do not depend on $\theta$.
 \end{lemma}
 \begin{proof}
-    For $m > 0$, we can apply Lemma~\ref{lm-m5-general} to any five $\theta$-phase spiders of $\ket{+_\theta}^{\otimes(4m+1)}$ and represent it as a sum of three terms, each containing some extra Clifford spiders but four less $\theta$-phase spiders. By recursively repeating this process, the initial state is decomposed into $3^m$ terms, each having only one $\theta$-phase spider. We can get rid of it using the identity $\ket{+_\theta} = \ket{0} + e^{i\theta} \ket{1}$, which doubles the number of terms. As a result, we get a decomposition of $\ket{+_\theta}^{\otimes(4m+1)}$ into $2 \cdot 3^m$ Clifford states. Note that for different $\theta$, the only difference in these decompositions is in the coefficients: the actual stabiliser states in the decomposition are always the same.
+    For $m > 0$, we can apply Lemma~\ref{lm-m5-general} to any five $\theta$-phase spiders of $\ket{+_\theta}^{\otimes(4m+1)}$ and represent it as a sum of three terms, each containing some extra Clifford spiders but four less $\theta$-phase spiders. By recursively repeating this process, the initial state is decomposed into $3^m$ terms, each having only one $\theta$-phase spider. We can get rid of it using the identity $\ket{+_\theta} = \ket{0} + e^{i\theta} \ket{1}$, which doubles the number of terms. As a result, we get a decomposition of $\ket{+_\theta}^{\otimes(4m+1)}$ into $2 \cdot 3^m$ Clifford states. Note that for different $\theta$, the only difference in these decompositions is in the coefficients; the actual stabiliser states in the decomposition are always the same.
 \end{proof}
 
 \begin{theorem}
@@ -120,40 +186,42 @@ The partial decompositions we will use are best represented in the \emph{ZX-calc
     By Proposition~\ref{prop-sym-span}, the states $\{\ket{+_{\theta_a}}^{\otimes(4m+1)}\}_{a=0,\dots,4m+1}$ generate $\mathrm{Sym}^{4m+1}$. By Lemma~\ref{lm-prod-phase}, there are $2 \cdot 3^m$ stabilisers spanning all these states at once; thus, they span $\mathrm{Sym}^{4m + 1}$ as well. This immediately implies that for each $n = 4m + 1$ we have $\chi(\mathrm{Sym}^n) = O(2^{\alpha n})$ for $\alpha = \log_2(3) / 4$. For all other $n$ this follows by the monotonicity of $\chi(\mathrm{Sym}^n)$; see Proposition~\ref{prop-sym-span}.
 \end{proof}
 
-\section{Dicke states}
+\subsection{Stabiliser decompositions of Dicke states}
 
-\begin{proposition}
-    \label{prop-Dicke-elementary}
-    For each $0 \le k \le n$, stabiliser ranks of Dicke states $\ket{D^n_k}$ satisfy
-    \begin{align*}
-        \chi(\ket{D^n_k}) = \chi(\ket{D^n_{n-k}}) \quad\text{and}\quad \chi(\ket{D^n_k}) \ge \max(\chi(\ket{D^{n-1}_k}), \chi(\ket{D^{n-1}_{k-1}})).
-    \end{align*}
-\end{proposition}
-\begin{proof}
-    The first part follows from the identity $\ket{D^n_{n-k}} = X^{\otimes n} \ket{D^n_k}$: flipping the bitstrings with sum $k$ results in bitstrings with sum $n - k$ and vice versa, and hence any decomposition of $\ket{D^n_{n-k}}$ corresponds to a decomposition of $\ket{D^n_{k}}$. The second part follows by the postselection argument as in the proof of Proposition~\ref{prop-sym-span}, applied to $\ket{D^n_k}$ and $\ket{D^n_{n-k}}$.
-\end{proof}
+We can use the previous result to find better bounds for decomposing Dicke states.
 
-Let $H_2(p)$ be the binary entropy function, given by
-\begin{align*}
-    H_2(p) := -p \log_2(p) - (1 - p) \log_2(1 - p).
-\end{align*}
+% \begin{proposition}
+%     \label{prop-Dicke-elementary}
+%     For each $0 \le k \le n$, stabiliser ranks of Dicke states $\ket{D^n_k}$ satisfy
+%     \begin{align*}
+%         \chi(\ket{D^n_k}) = \chi(\ket{D^n_{n-k}}) \quad\text{and}\quad \chi(\ket{D^n_k}) \ge \max(\chi(\ket{D^{n-1}_k}), \chi(\ket{D^{n-1}_{k-1}})).
+%     \end{align*}
+% \end{proposition}
+% \begin{proof}
+%     The first part follows from the identity $\ket{D^n_{n-k}} = X^{\otimes n} \ket{D^n_k}$: flipping the bitstrings with sum $k$ results in bitstrings with sum $n - k$ and vice versa, and hence any decomposition of $\ket{D^n_{n-k}}$ corresponds to a decomposition of $\ket{D^n_{k}}$. The second part follows by the postselection argument as in the proof of Proposition~\ref{prop-sym-span}, applied to $\ket{D^n_k}$ and $\ket{D^n_{n-k}}$.
+% \end{proof}
 
-\begin{proposition}
-    \label{prop-Dicke-supp}
-    For each $0 \le k \le n$ we have $\chi(\ket{D^n_k}) \le \binom{n}{k}$. Thus for all $n, k$ uniformly,
-    \begin{align*}
-        \chi(\ket{D^n_k}) = \tilde O\left(2^{nH_2(k/n)}\right).
-    \end{align*}
-    See the blue line in Figs.~\ref{fig-Dicke-alpha}--\ref{fig-Dicke-rank-n13}.
-\end{proposition}
-\begin{proof}
-    Expanding $\ket{D^n_k}$ in the computational basis yields a stabiliser decomposition with $|\mathrm{supp}\,\ket{D^n_k}| = \binom{n}{k}$ terms. Stirling's approximation gives
-    \begin{align}
-        \label{eq-binom-H2}
-        \log_2 \binom{n}{k} = nH_2(k / n) + O(\log n),
-    \end{align}
-    and the proposition follows.
-\end{proof}
+% Let $H_2(p)$ be the binary entropy function, given by
+% \begin{align*}
+%     H_2(p) := -p \log_2(p) - (1 - p) \log_2(1 - p).
+% \end{align*}
+
+% \begin{proposition}
+%     \label{prop-Dicke-supp}
+%     For each $0 \le k \le n$ we have $\chi(\ket{D^n_k}) \le \binom{n}{k}$. Thus for all $n, k$ uniformly,
+%     \begin{align*}
+%         \chi(\ket{D^n_k}) = \tilde O\left(2^{nH_2(k/n)}\right).
+%     \end{align*}
+%     See the blue line in Figs.~\ref{fig-Dicke-alpha}--\ref{fig-Dicke-rank-n13}.
+% \end{proposition}
+% \begin{proof}
+%     Expanding $\ket{D^n_k}$ in the computational basis yields a stabiliser decomposition with $|\mathrm{supp}\,\ket{D^n_k}| = \binom{n}{k}$ terms. Stirling's approximation gives
+%     \begin{align}
+%         \label{eq-binom-H2}
+%         \log_2 \binom{n}{k} = nH_2(k / n) + O(\log n),
+%     \end{align}
+%     and the proposition follows.
+% \end{proof}
 
 \begin{theorem}
     \label{th-Dicke}

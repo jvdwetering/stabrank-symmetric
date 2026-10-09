@@ -1,0 +1,9 @@
+\begin{tikzpicture}
+	\begin{pgfonlayer}{nodelayer}
+		\node [style=none] (3) at (1, 0) {};
+		\node [style=X phase dot] (4) at (0, 0) {$\pi$};
+	\end{pgfonlayer}
+	\begin{pgfonlayer}{edgelayer}
+		\draw (4) to (3.center);
+	\end{pgfonlayer}
+\end{tikzpicture}
