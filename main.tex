@@ -36,7 +36,7 @@ The most well-studied states for this purpose are the $T$ magic states $\ket{T}:
 
 A more efficient decomposition is given by grouping $\ket{T}$ states into pairs of two: we observe that $\ket{T}\otimes \ket{T} = \ket{00} + e^{i\pi/4}(\ket{01}+\ket{10}) + e^{i\pi/2}\ket{11} = (\ket{00}+i\ket{11})+e^{i\pi/4}(\ket{01}+\ket{10})$, and hence two copies of $\ket{T}$ can be decomposed into two terms as well. Thus, if we have $n$ copies of $\ket{T}$ (assuming $n$ is even for simplicity), then we just require $2^{n/2} = 2^{0.5n}$ terms.
 
-An even better decomposition was found in~\cite{bravyi2016trading}, where they showed that $\ket{T}^{\otimes 6}$ can be decomposed into $7$ terms. This means that for $n$ divisible by $6$, we require a number of terms $7^{n/6} = 2^{\alpha n}$ for $\alpha=(\log_2 7)/6 \approx 0.468$. This scaling was improved further in~\cite{qassim2021improved}, where they show that 6 terms suffice, giving $\alpha \approx 0.431$. They also found a series of decompositions for larger and larger $n$ achieving an asymptotic rate of $2^{n(\alpha+o(1))}$ for $\alpha = (\log_2 3)/4 \approx 0.396$. The final improvement came in~\cite{kissinger2022classical}, where they used a \emph{partial decomposition} that trades a larger number of non-Clifford resources for a smaller amount instead of fully decomposing into a stabiliser state, to achieve a number of terms $O(2^{\alpha n})$ for the same $\alpha = (\log_2 3)/4 \approx 0.396$.
+An even better decomposition was found in~\cite{bravyi2016trading}, where they showed that $\ket{T}^{\otimes 6}$ can be decomposed into $7$ terms. This means that for $n$ divisible by $6$, we require a number of terms $7^{n/6} = 2^{\alpha n}$ for $\alpha=(\log_2 7)/6 \approx 0.468$. This scaling was improved further in~\cite{qassim2021improved}, where they show that 6 terms suffice, giving $\alpha \approx 0.431$. They also found a series of decompositions for larger and larger $n$ achieving an asymptotic rate of $2^{n(\alpha+o(1))}$ for $\alpha = (\log_2 3)/4 \approx 0.396$. The final improvement came in~\cite{kissinger2022classical}, where they used a \emph{partial decomposition} that trades a larger number of non-Clifford resources for a smaller amount instead of fully decomposing into stabiliser states, to achieve a number of terms $O(2^{\alpha n})$ for the same $\alpha = (\log_2 3)/4 \approx 0.396$.
 
 The asymptotic exponent $\alpha = (\log_2 3)/4$ has not been improved since, and it is an open question whether it can be reduced any further.
 
@@ -46,7 +46,7 @@ This raises the question: is there a separation between the best decompositions 
 
 In this paper, we fully close the gap between decompositions for $\ket{T}$ and arbitrary symmetric qubit states by finding a set of stabiliser states of size $O(2^{\alpha n})$ spanning the entire symmetric qubit subspace for $\alpha=(\log_2 3)/4$, matching the best-known bound for $\ket{T}$. We do this by generalising the partial stabiliser decomposition of~\cite{kissinger2022classical} to work for arbitrary $\ket{+_\theta}$ states. These decompositions differ from the best-known ones of $\ket{T}^{\otimes n}$ by at most a constant factor $3/2$ in the number of terms required.
 
-We additionally find even better decompositions for \emph{Dicke states} $\ket{D^n_k}:=\sum_{\vec x, |\vec x|=k} \ket{\vec x}$, when $k\leq pn$ for some fixed $p\in[0;1]$. These Dicke states form an orthogonal basis of the symmetric subspace and have lower stabiliser rank when the Hamming weight of $k$ is small. We give more efficient decompositions for such Dicke states, approaching the same scaling factor $\alpha=(\log_2 3)/4$ as $p$ increases; hence this result provides a more fine-grained bound for general symmetric states.
+We additionally find even better decompositions for \emph{Dicke states} $\ket{D^n_k}:=\sum_{\vec x, |\vec x|=k} \ket{\vec x}$, when $k\leq pn$ for some fixed $p\in[0;1]$. These Dicke states form an orthogonal basis of the symmetric subspace and have lower stabiliser rank when $p$ is small. We give more efficient decompositions for such Dicke states, approaching the same scaling factor $\alpha=(\log_2 3)/4$ as $p$ increases; hence this result provides a more fine-grained bound for general symmetric states.
 
 % We have also implemented an improved numerical search for stabiliser decompositions of $\ket{T}^{\otimes n}$ and $\ket{+_\theta}^{\otimes n}$ up to $n=13$, and we find that the scaling matches exactly the scaling we would expect from our partial decomposition strategy. This provides some further evidence that these decompositions might in fact be optimal. We also numerically find decompositions for Dicke states up to $n=13$ qubits, for which we find a constant $3/2$-times discrepancy (for certain weights $k$) between our bound and the numerically found one, suggesting that a tighter, more precise bound is possible in those cases.
 
@@ -58,7 +58,7 @@ Let us recall the notion of stabiliser rank and the best-known stabiliser decomp
 
 A \emph{stabiliser} state is an $n$-qubit state that is stabilised by $n$ independent Pauli unitaries. More conveniently for us, a stabiliser state is any state that can be produced starting from $\ket{0\cdots 0}$ and applying the \emph{Clifford} unitaries CNOT, Hadamard, and $S$ to it. Stabiliser states include all computational basis states, $\ket{+}$, Bell states, and any graph state. We denote the set of $n$-qubit stabiliser states by $\mathrm{Stab}^n$.
 
-The stabiliser states span the space of all quantum states. Hence, given a state $\ket{\psi}\in (\mathbb{C}^2)^{\otimes n} \cong \mathbb{C}^{2^n}$, we can find a \emph{stabiliser decomposition}
+The stabiliser states span the space of all quantum states. Hence, given $\ket{\psi}\in (\mathbb{C}^2)^{\otimes n} \cong \mathbb{C}^{2^n}$, we can find a \emph{stabiliser decomposition}
 \[
     \ket{\psi} \ = \ \sum_{j=1}^r \lambda_j \ket{\phi_j}, \qquad \lambda_j \in \mathbb{C}, \quad \ket{\phi_j} \in \mathrm{Stab}^n.
 \]
@@ -101,7 +101,7 @@ where $H_2(p)$ is the binary entropy function given by
 \begin{align*}
     H_2(p) := -p \log_2(p) - (1 - p) \log_2(1 - p).
 \end{align*}
-Hence, we see that we can bound the stabiliser rank of Dicke states as follows:
+Hence, we can bound the stabiliser rank of Dicke states as follows:
 \begin{proposition}
     \label{prop-Dicke-supp}
     For each $0 \le k \le n$ we have $\chi(\ket{D^n_k}) \le \binom{n}{k}$. Thus for all $n, k$ uniformly,
@@ -151,7 +151,7 @@ Here, the first equality is an equality that can be proven in the ZX-calculus: a
 
 \subsection{Decomposing arbitrary symmetric states}
 
-The first of our main results is a generalisation of the partial decomposition~\eqref{eq:magic-5-decomp} to allow for general-phase product states $\ket{+_\theta}$.
+The first of our main results is a generalisation of the partial decomposition~\eqref{eq:magic-5-decomp} to allow for the general-phase product states $\ket{+_\theta}$.
 
 \begin{lemma}
     \label{lm-m5-general}
