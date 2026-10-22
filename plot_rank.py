@@ -13,7 +13,7 @@ def ub_advanced(m, k):
 n = 13
 m = 3
 ks = np.arange(14)
-plt.plot(ks, [comb(n, k) for k in ks], label='Proposition 1')
+plt.plot(ks, [comb(n, k) for k in ks], label='Proposition 2')
 plt.plot(ks, [2 * 3 ** m] * len(ks), label='Theorem 1')
 plt.plot(ks, [ub_advanced(m, min(k, n - k)) for k in ks], label='Theorem 2')
 plt.scatter(ks, [1, 7, 18, 26, 21, 21, 18, 18, 21, 21,

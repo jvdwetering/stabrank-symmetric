@@ -15,7 +15,7 @@ def alpha_p(p):
 
 
 ps = np.arange(0, 1, 1e-3)
-plt.plot(ps, H2(ps), label='Proposition 1')
+plt.plot(ps, H2(ps), label='Proposition 2')
 plt.plot(ps, [np.log2(3) / 4] * len(ps), label='Theorem 1')
 plt.plot(ps, alpha_p(ps), label='Theorem 2')
 plt.xlabel('p')
