@@ -164,14 +164,14 @@ The first of our main results is a generalisation of the partial decomposition~\
 \begin{proof}
     Let us present a graphical proof of \eqref{eq-m5-general} that avoids direct amplitude computation. First, note that all $2^5$ amplitudes of these states are polynomials in $e^{i\theta}$ of degree $\le 5$. Therefore, it suffices to check \eqref{eq-m5-general} for 6 different values of $\theta \bmod 2\pi$; we consider $\theta = 0, \pi, \frac{\pi}{2}, \frac{3\pi}{2}, \frac{\pi}{4}, \frac{5\pi}{4}$.
 
-    First, let us show that if \eqref{eq-m5-general} holds for some $\theta$, then it also holds for $\theta + \pi$. We apply $Z^{\otimes 5}$ to both sides of \eqref{eq-m5-general} and observe that every term is transformed in the right way. For the coefficients on the right-hand side, we see that changing $\theta$ to $\theta+\pi$ incurs a $-1$ prefactor for the last two terms. Then for the terms themselves:
+    First, let us show that if \eqref{eq-m5-general} holds for some $\theta$, then it also holds for $\theta + \pi$. We apply $Z^{\otimes 5}$ to both sides of \eqref{eq-m5-general} and observe that every term is transformed in the right way:
     \begin{align*}
         & \tikzfig{magic5_lhs_Z5}, & & \tikzfig{magic5_rhs1_Z5}, & & \tikzfig{magic5_rhs2_Z5},
     \end{align*}
     \begin{align*}
         \tikzfig{magic5_rhs3_Z5}.
     \end{align*}
-    The minus signs in the last two terms combine with the scalar pre-factor in the right way, so we indeed have the same decomposition.
+    The minus signs in the last two terms combine with the scalar pre-factors in the right way, so we indeed have the same decomposition.
 
     Therefore, it remains to consider $\theta = 0, \frac{\pi}{2}, \frac{\pi}{4}$. For $\theta = 0$, only the second term in \eqref{eq-m5-general} is nonzero, and the identity collapses to a single application of the state-copy rule from the ZX-calculus:
     \begin{align*}

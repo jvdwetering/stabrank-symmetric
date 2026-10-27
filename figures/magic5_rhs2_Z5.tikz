@@ -14,14 +14,14 @@
 		\node [style=none] (33) at (-1.5, -2) {};
 		\node [style=none] (34) at (0, 0) {$=$};
 		\node [style=none] (35) at (0, 0.75) {\small{($\pi$, sf)}};
-		\node [style=none] (36) at (1.5, 0) {$-$};
-		\node [style=Z phase dot] (37) at (2.75, 0) {$\ \theta + \pi~$};
-		\node [style=X phase dot] (38) at (4.25, 0) {$\pi$};
-		\node [style=none] (23) at (5.25, 0) {};
-		\node [style=none] (24) at (5.25, 1) {};
-		\node [style=none] (25) at (5.25, 2) {};
-		\node [style=none] (26) at (5.25, -1) {};
-		\node [style=none] (27) at (5.25, -2) {};
+		\node [style=none] (36) at (2, 0) {$(-1)$};
+		\node [style=Z phase dot] (37) at (4.25, 0) {$\ \theta + \pi~$};
+		\node [style=X phase dot] (38) at (5.75, 0) {$\pi$};
+		\node [style=none] (23) at (6.75, 0) {};
+		\node [style=none] (24) at (6.75, 1) {};
+		\node [style=none] (25) at (6.75, 2) {};
+		\node [style=none] (26) at (6.75, -1) {};
+		\node [style=none] (27) at (6.75, -2) {};
 	\end{pgfonlayer}
 	\begin{pgfonlayer}{edgelayer}
 		\draw (21) to (22);

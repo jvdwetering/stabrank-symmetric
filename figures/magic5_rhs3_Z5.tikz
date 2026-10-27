@@ -41,20 +41,20 @@
 		\node [style=Z phase dot] (63) at (4.75, 0) {$\pi$};
 		\node [style=none] (64) at (10.25, 0) {$=$};
 		\node [style=none] (65) at (10.25, 0.75) {\small{($\pi$)}};
-		\node [style=Z phase dot] (66) at (13, 0) {$\ \theta + \pi~$};
-		\node [style=Z phase dot] (67) at (14.55, 0) {$\ \text{-}\frac{\pi}{2}~$};
-		\node [style=X phase dot] (68) at (15.75, 0) {$\pi$};
-		\node [style=Z phase dot] (69) at (17, 0) {$\frac{\pi}{2}$};
-		\node [style=Z phase dot] (70) at (17, 1) {$\frac{\pi}{2}$};
-		\node [style=Z phase dot] (71) at (17, 2) {$\frac{\pi}{2}$};
-		\node [style=Z phase dot] (72) at (17, -1) {$\frac{\pi}{2}$};
-		\node [style=Z phase dot] (73) at (17, -2) {$\frac{\pi}{2}$};
-		\node [style=none] (74) at (17.75, 2) {};
-		\node [style=none] (75) at (17.75, 1) {};
-		\node [style=none] (76) at (17.75, 0) {};
-		\node [style=none] (77) at (17.75, -1) {};
-		\node [style=none] (78) at (17.75, -2) {};
-		\node [style=none] (79) at (11.75, 0) {$-$};
+		\node [style=Z phase dot] (66) at (14.5, 0) {$\ \theta + \pi~$};
+		\node [style=Z phase dot] (67) at (16.05, 0) {$\ \text{-}\frac{\pi}{2}~$};
+		\node [style=X phase dot] (68) at (17.25, 0) {$\pi$};
+		\node [style=Z phase dot] (69) at (18.5, 0) {$\frac{\pi}{2}$};
+		\node [style=Z phase dot] (70) at (18.5, 1) {$\frac{\pi}{2}$};
+		\node [style=Z phase dot] (71) at (18.5, 2) {$\frac{\pi}{2}$};
+		\node [style=Z phase dot] (72) at (18.5, -1) {$\frac{\pi}{2}$};
+		\node [style=Z phase dot] (73) at (18.5, -2) {$\frac{\pi}{2}$};
+		\node [style=none] (74) at (19.25, 2) {};
+		\node [style=none] (75) at (19.25, 1) {};
+		\node [style=none] (76) at (19.25, 0) {};
+		\node [style=none] (77) at (19.25, -1) {};
+		\node [style=none] (78) at (19.25, -2) {};
+		\node [style=none] (79) at (12.25, 0) {$(-1)$};
 	\end{pgfonlayer}
 	\begin{pgfonlayer}{edgelayer}
 		\draw (30) to (31);
