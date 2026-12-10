@@ -1,5 +1,8 @@
-# stabrank-symmetric
+# Improved upper bounds for the stabiliser rank of symmetric states
 
-Plan:
-1. Exponent $\log_2(3) / 4 \approx 0.396$ for the entire symmetric subspace
-2. Better bounds for the Dicke states $D_{n, k}$ for small enough $k / n$
+
+This is the github repository for the paper "Improved upper bounds for the stabiliser rank of symmetric states".
+
+We uploaded this paper to arxiv in November, but it has now been on hold for a month, so we make this available as a record of when this work was done.
+
+The paper can be found in `main.pdf`.
